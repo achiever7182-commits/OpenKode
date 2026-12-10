@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Copy, Moon, Search, Sun } from 'lucide-react'
+import { ArrowRight, Copy, Search } from 'lucide-react'
 import { FAQ_ITEMS } from '../../data/faq'
 import { PROJECTS } from '../../data/projects'
 import { SERVICES } from '../../data/services'
 import { SITE_CONTACT } from '../../data/site'
-import { useTheme } from '../../hooks/useTheme'
 import { cn } from '../../lib/utils'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../ui/Dialog'
 import { useToast } from '../ui/ToastProvider'
@@ -27,7 +26,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
   const navigate = useNavigate()
-  const { theme, toggleTheme } = useTheme()
   const { showToast } = useToast()
 
   useEffect(() => {
@@ -60,16 +58,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
 
   const allItems = useMemo<CommandItem[]>(() => {
     const actions: CommandItem[] = [
-      {
-        id: 'act-theme',
-        group: 'Action',
-        label: theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode',
-        hint: 'Theme',
-        onSelect: () => {
-          toggleTheme()
-          onOpenChange(false)
-        },
-      },
       {
         id: 'act-contact',
         group: 'Action',
@@ -137,7 +125,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     }))
 
     return [...actions, ...sections, ...services, ...projects, ...faqs]
-  }, [theme, toggleTheme, navigate, onOpenChange, showToast])
+  }, [navigate, onOpenChange, showToast])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -229,13 +217,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                     )}
                   >
                     <span className="flex items-center gap-2.5 truncate">
-                      {item.id === 'act-theme' ? (
-                        theme === 'dark' ? (
-                          <Sun className="h-4 w-4 text-violet" aria-hidden="true" />
-                        ) : (
-                          <Moon className="h-4 w-4 text-violet" aria-hidden="true" />
-                        )
-                      ) : item.id === 'act-copy-email' ? (
+                      {item.id === 'act-copy-email' ? (
                         <Copy className="h-4 w-4 text-violet" aria-hidden="true" />
                       ) : (
                         <ArrowRight className="h-3.5 w-3.5 text-ink-2" aria-hidden="true" />

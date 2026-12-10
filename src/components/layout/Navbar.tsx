@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Menu, Moon, Search, Sun } from 'lucide-react'
+import { Menu, Search } from 'lucide-react'
 import { HEADER_NAV_ITEMS } from '../../data/navigation'
 import { SITE_CONTACT } from '../../data/site'
 import { useActiveSection } from '../../hooks/useActiveSection'
-import { useTheme } from '../../hooks/useTheme'
 import { cn } from '../../lib/utils'
 import { LogoMark } from '../ui/LogoMark'
 import {
@@ -39,7 +38,6 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
   const [sheetOpen, setSheetOpen] = useState(false)
   const lastScrollY = useRef(0)
   const activeSection = useActiveSection(OBSERVED_SECTIONS)
-  const { theme, toggleTheme } = useTheme()
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -112,7 +110,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           className="inline-flex items-center gap-2.5 rounded-sm py-1 text-ink transition-opacity hover:opacity-80"
           aria-label="OpenKodex Home"
         >
-          <LogoMark className="h-5 w-5" inverted={theme === 'dark'} />
+          <LogoMark className="h-5 w-5" inverted={false} />
           <span className="text-[18px] font-semibold tracking-[-0.02em] text-ink">
             OpenKodex
           </span>
@@ -161,19 +159,6 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           >
             <Search className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline type-mono">Ctrl K</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-strong bg-surface-3/80 text-ink transition-colors hover:border-violet/50"
-          >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
           </button>
 
           <a
