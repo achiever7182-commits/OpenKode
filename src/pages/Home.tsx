@@ -11,6 +11,7 @@ import { Services } from '../components/sections/Services'
 import { TechStack } from '../components/sections/TechStack'
 import { WhyOpenKodex } from '../components/sections/WhyOpenKode'
 import { InkwellScrollComic } from '../components/ui/inkwell-scroll-comic'
+import { KodexHero } from '../components/ui/prisma-hero'
 import { XRayLensHero } from '../components/ui/xraylenshero'
 import type { ProjectBrief } from '../lib/brief'
 
@@ -62,7 +63,10 @@ export function Home() {
       <TechStack />
       <About />
       <FAQ />
-      <Suspense fallback={<div id="contact" className="min-h-[640px] bg-[#09090B]" />}>
+      <div className="bg-bg-2 pt-8">
+        <KodexHero ctaHref="#contact" />
+      </div>
+      <Suspense fallback={<div id="contact" className="min-h-[640px] bg-bg-2" />}>
         <Contact
           prefillService={prefillService}
           prefillBrief={prefillBrief}

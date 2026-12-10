@@ -196,7 +196,7 @@ export function Contact({
   const hasDirectChannels = Boolean(SITE_CONTACT.email || SITE_CONTACT.whatsapp)
 
   const inputClass =
-    'h-12 w-full rounded-control border border-white/15 bg-white/[0.04] px-4 text-[16px] text-white placeholder:text-[#A1A1AA]/70 transition-colors focus:border-violet focus:outline-none disabled:opacity-60'
+    'h-12 w-full rounded-control border border-line-strong bg-bg px-4 text-[16px] text-ink placeholder:text-ink-2/70 transition-colors focus:border-violet focus:outline-none disabled:opacity-60'
 
   return (
     <section
@@ -208,7 +208,7 @@ export function Contact({
         const ny = (e.clientY - rect.top) / rect.height - 0.5
         setOrbOffset({ x: nx * 36, y: ny * 28 })
       }}
-      className="relative overflow-hidden bg-[#050507] text-[#F6F6F9] section-pad"
+      className="relative overflow-hidden bg-bg-2 text-ink section-pad"
     >
       {/* Strongest violet radial rising from below behind the form */}
       <div
@@ -234,45 +234,45 @@ export function Contact({
           {/* Left 5 cols */}
           <div className="lg:col-span-5">
             <span className="type-mono text-violet uppercase">Contact</span>
-            <h2 id="contact-heading" className="type-h2 mt-3 text-white">
+            <h2 id="contact-heading" className="type-h2 mt-3 text-ink">
               Have an idea?{' '}
-              <em className="font-serif italic font-normal text-[#9B82F5]">
+              <em className="font-serif italic font-normal text-violet">
                 Let&apos;s build it.
               </em>
             </h2>
-            <p className="type-body mt-4 max-w-[44ch] text-[#A1A1AA]">
+            <p className="type-body mt-4 max-w-[44ch] text-ink-2">
               Share what you are working on. Engineering, marketing, creative or
               infrastructure, we read every brief directly.
             </p>
 
             {/* What happens next */}
-            <div className="mt-10 rounded-card border border-white/10 bg-[#131316] p-6">
-              <p className="type-mono text-white uppercase">What happens next</p>
-              <ol className="mt-4 space-y-3 text-[14px] text-[#A1A1AA]">
+            <div className="mt-10 rounded-card border border-line bg-surface shadow-sm p-6">
+              <p className="type-mono text-ink uppercase">What happens next</p>
+              <ol className="mt-4 space-y-3 text-[14px] text-ink-2">
                 <li className="flex gap-3">
-                  <span className="type-mono text-[#9B82F5]">01</span>
+                  <span className="type-mono text-violet">01</span>
                   <span>We read your inquiry directly.</span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="type-mono text-[#9B82F5]">02</span>
+                  <span className="type-mono text-violet">02</span>
                   <span>We reply with clarifying questions or scope thoughts.</span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="type-mono text-[#9B82F5]">03</span>
+                  <span className="type-mono text-violet">03</span>
                   <span>We schedule a discovery call and confirm a written quote.</span>
                 </li>
               </ol>
             </div>
 
             {hasDirectChannels && (
-              <div className="mt-6 rounded-card border border-white/10 bg-[#131316] p-6">
-                <p className="type-mono text-white uppercase">Direct contact</p>
+              <div className="mt-6 rounded-card border border-line bg-surface shadow-sm p-6">
+                <p className="type-mono text-ink uppercase">Direct contact</p>
                 <div className="mt-3 space-y-2 text-[14px]">
                   {SITE_CONTACT.email && (
                     <div className="flex items-center justify-between gap-2">
                       <a
                         href={`mailto:${SITE_CONTACT.email}`}
-                        className="text-white hover:underline"
+                        className="text-ink hover:underline"
                       >
                         {SITE_CONTACT.email}
                       </a>
@@ -280,7 +280,7 @@ export function Contact({
                         type="button"
                         onClick={handleCopyEmail}
                         aria-label="Copy email address"
-                        className="inline-flex h-9 items-center gap-1.5 rounded-control border border-white/15 px-3 text-[12px] text-white hover:border-violet"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-control border border-line-strong px-3 text-[12px] text-ink hover:border-violet"
                       >
                         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Copy</span>
@@ -288,7 +288,7 @@ export function Contact({
                     </div>
                   )}
                   {SITE_CONTACT.whatsapp && (
-                    <p className="text-[#A1A1AA]">{SITE_CONTACT.whatsapp}</p>
+                    <p className="text-ink-2">{SITE_CONTACT.whatsapp}</p>
                   )}
                 </div>
               </div>
@@ -297,14 +297,14 @@ export function Contact({
 
           {/* Right 7 cols: Multi-step form */}
           <div className="lg:col-span-7">
-            <div className="rounded-card border border-white/10 bg-[#131316] p-6 sm:p-8">
+            <div className="rounded-card border border-line bg-surface shadow-sm p-6 sm:p-8">
               {/* Step progress indicator */}
               <div className="mb-8">
                 <div className="flex items-center justify-between text-[13px]">
-                  <span className="type-mono text-[#9B82F5]">
+                  <span className="type-mono text-violet">
                     STEP {step} OF 3
                   </span>
-                  <span className="text-[#A1A1AA]">
+                  <span className="text-ink-2">
                     {step === 1
                       ? 'About you'
                       : step === 2
@@ -318,7 +318,7 @@ export function Contact({
                       key={s}
                       className={cn(
                         'h-1.5 rounded-pill transition-colors',
-                        s <= step ? 'bg-violet' : 'bg-white/10',
+                        s <= step ? 'bg-violet' : 'bg-line',
                       )}
                     />
                   ))}
@@ -342,9 +342,9 @@ export function Contact({
                       <div>
                         <label
                           htmlFor="fullName"
-                          className="mb-2 block text-[13px] font-medium text-[#D4D4D8]"
+                          className="mb-2 block text-[13px] font-medium text-ink"
                         >
-                          Full name <span className="text-[#9B82F5]">*</span>
+                          Full name <span className="text-violet">*</span>
                         </label>
                         <input
                           id="fullName"
@@ -353,11 +353,11 @@ export function Contact({
                           placeholder="Your full name"
                           aria-invalid={Boolean(errors.fullName)}
                           aria-describedby={errors.fullName ? 'fullName-err' : undefined}
-                          className={cn(inputClass, errors.fullName && 'border-[#FF8A8A]')}
+                          className={cn(inputClass, errors.fullName && 'border-[#DC2626]')}
                           {...register('fullName')}
                         />
                         {errors.fullName && (
-                          <p id="fullName-err" className="mt-1.5 text-[13px] text-[#FF8A8A]">
+                          <p id="fullName-err" className="mt-1.5 text-[13px] text-[#DC2626]">
                             {errors.fullName.message}
                           </p>
                         )}
@@ -366,9 +366,9 @@ export function Contact({
                       <div>
                         <label
                           htmlFor="businessEmail"
-                          className="mb-2 block text-[13px] font-medium text-[#D4D4D8]"
+                          className="mb-2 block text-[13px] font-medium text-ink"
                         >
-                          Business email <span className="text-[#9B82F5]">*</span>
+                          Business email <span className="text-violet">*</span>
                         </label>
                         <input
                           id="businessEmail"
@@ -381,14 +381,14 @@ export function Contact({
                           }
                           className={cn(
                             inputClass,
-                            errors.businessEmail && 'border-[#FF8A8A]',
+                            errors.businessEmail && 'border-[#DC2626]',
                           )}
                           {...register('businessEmail')}
                         />
                         {errors.businessEmail && (
                           <p
                             id="businessEmail-err"
-                            className="mt-1.5 text-[13px] text-[#FF8A8A]"
+                            className="mt-1.5 text-[13px] text-[#DC2626]"
                           >
                             {errors.businessEmail.message}
                           </p>
@@ -398,9 +398,9 @@ export function Contact({
                       <div>
                         <label
                           htmlFor="company"
-                          className="mb-2 block text-[13px] font-medium text-[#D4D4D8]"
+                          className="mb-2 block text-[13px] font-medium text-ink"
                         >
-                          Company <span className="text-[#A1A1AA]">(optional)</span>
+                          Company <span className="text-ink-2">(optional)</span>
                         </label>
                         <input
                           id="company"
@@ -415,9 +415,9 @@ export function Contact({
                       <div className="relative">
                         <label
                           htmlFor="country-trigger"
-                          className="mb-2 block text-[13px] font-medium text-[#D4D4D8]"
+                          className="mb-2 block text-[13px] font-medium text-ink"
                         >
-                          Country <span className="text-[#9B82F5]">*</span>
+                          Country <span className="text-violet">*</span>
                         </label>
                         <Controller
                           name="country"
@@ -433,20 +433,20 @@ export function Contact({
                                 aria-invalid={Boolean(errors.country)}
                                 aria-describedby={errors.country ? 'country-err' : undefined}
                                 className={cn(
-                                  'flex h-12 w-full items-center justify-between rounded-control border border-white/15 bg-white/[0.04] px-4 text-left text-[16px] transition-colors focus:border-violet focus:outline-none',
-                                  field.value ? 'text-white' : 'text-[#A1A1AA]',
-                                  errors.country && 'border-[#FF8A8A]',
+                                  'flex h-12 w-full items-center justify-between rounded-control border border-line-strong bg-bg px-4 text-left text-[16px] transition-colors focus:border-violet focus:outline-none',
+                                  field.value ? 'text-ink' : 'text-ink-2',
+                                  errors.country && 'border-[#DC2626]',
                                 )}
                               >
                                 <span>{field.value || 'Select country'}</span>
-                                <ChevronDown className="h-4 w-4 text-[#A1A1AA]" aria-hidden="true" />
+                                <ChevronDown className="h-4 w-4 text-ink-2" aria-hidden="true" />
                               </button>
 
                               {countryOpen && (
-                                <div className="absolute z-30 mt-1.5 w-full rounded-control border border-white/15 bg-[#1A1A1F] p-1.5 shadow-md">
+                                <div className="absolute z-30 mt-1.5 w-full rounded-control border border-line-strong bg-surface p-1.5 shadow-md">
                                   <div className="relative mb-1.5">
                                     <Search
-                                      className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#A1A1AA]"
+                                      className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-ink-2"
                                       aria-hidden="true"
                                     />
                                     <input
@@ -455,7 +455,7 @@ export function Contact({
                                       onChange={(e) => setCountryQuery(e.target.value)}
                                       placeholder="Search country..."
                                       aria-label="Search country"
-                                      className="h-9 w-full rounded-sm border border-white/10 bg-white/[0.04] pr-2.5 pl-8 text-[14px] text-white placeholder:text-[#A1A1AA] focus:border-violet focus:outline-none"
+                                      className="h-9 w-full rounded-sm border border-line bg-bg pr-2.5 pl-8 text-[14px] text-ink placeholder:text-ink-2 focus:border-violet focus:outline-none"
                                     />
                                   </div>
                                   <ul
@@ -475,7 +475,7 @@ export function Contact({
                                             setCountryOpen(false)
                                             setCountryQuery('')
                                           }}
-                                          className="flex w-full items-center rounded-sm px-3 py-2 text-left text-[14px] text-white hover:bg-white/10"
+                                          className="flex w-full items-center rounded-sm px-3 py-2 text-left text-[14px] text-ink hover:bg-line"
                                         >
                                           {countryName}
                                         </button>
@@ -488,7 +488,7 @@ export function Contact({
                           )}
                         />
                         {errors.country && (
-                          <p id="country-err" className="mt-1.5 text-[13px] text-[#FF8A8A]">
+                          <p id="country-err" className="mt-1.5 text-[13px] text-[#DC2626]">
                             {errors.country.message}
                           </p>
                         )}
@@ -502,9 +502,9 @@ export function Contact({
                       <div>
                         <span
                           id="services-group-label"
-                          className="mb-3 block text-[13px] font-medium text-[#D4D4D8]"
+                          className="mb-3 block text-[13px] font-medium text-ink"
                         >
-                          Services required <span className="text-[#9B82F5]">*</span>
+                          Services required <span className="text-violet">*</span>
                         </span>
                         <Controller
                           name="services"
@@ -534,7 +534,7 @@ export function Contact({
                                       'inline-flex h-10 items-center rounded-pill border px-3.5 text-[13px] font-medium transition-colors',
                                       isSelected
                                         ? 'border-[#6842E2] bg-[#6842E2] text-white'
-                                        : 'border-white/15 bg-white/[0.03] text-[#A1A1AA] hover:border-white/40 hover:text-white',
+                                        : 'border-line-strong bg-bg text-ink-2 hover:border-violet/40 hover:text-ink',
                                     )}
                                   >
                                     {option}
@@ -545,7 +545,7 @@ export function Contact({
                           )}
                         />
                         {errors.services && (
-                          <p id="services-err" className="mt-2 text-[13px] text-[#FF8A8A]">
+                          <p id="services-err" className="mt-2 text-[13px] text-[#DC2626]">
                             {errors.services.message}
                           </p>
                         )}
@@ -555,10 +555,10 @@ export function Contact({
                         <div>
                           <label
                             htmlFor="siteLocation"
-                            className="mb-2 block text-[13px] font-medium text-[#D4D4D8]"
+                            className="mb-2 block text-[13px] font-medium text-ink"
                           >
                             Location / site details{' '}
-                            <span className="text-[#A1A1AA]">(optional)</span>
+                            <span className="text-ink-2">(optional)</span>
                           </label>
                           <input
                             id="siteLocation"
@@ -574,10 +574,10 @@ export function Contact({
                         <div>
                           <label
                             htmlFor="referenceLinks"
-                            className="mb-2 block text-[13px] font-medium text-[#D4D4D8]"
+                            className="mb-2 block text-[13px] font-medium text-ink"
                           >
                             Reference links{' '}
-                            <span className="text-[#A1A1AA]">(optional)</span>
+                            <span className="text-ink-2">(optional)</span>
                           </label>
                           <input
                             id="referenceLinks"
@@ -593,9 +593,9 @@ export function Contact({
                         <div>
                           <label
                             htmlFor="estimatedBudget"
-                            className="mb-2 block text-[13px] font-medium text-[#D4D4D8]"
+                            className="mb-2 block text-[13px] font-medium text-ink"
                           >
-                            Estimated budget <span className="text-[#9B82F5]">*</span>
+                            Estimated budget <span className="text-violet">*</span>
                           </label>
                           <Controller
                             name="estimatedBudget"
@@ -613,8 +613,8 @@ export function Contact({
                                   ref={field.ref}
                                   aria-invalid={Boolean(errors.estimatedBudget)}
                                   className={cn(
-                                    'rounded-control border-white/15 bg-white/[0.04]',
-                                    errors.estimatedBudget && 'border-[#FF8A8A]',
+                                    'rounded-control border-line-strong bg-bg',
+                                    errors.estimatedBudget && 'border-[#DC2626]',
                                   )}
                                 >
                                   <SelectValue placeholder="Select budget range" />
@@ -629,12 +629,12 @@ export function Contact({
                               </Select>
                             )}
                           />
-                          <p className="mt-1.5 text-[12px] text-[#A1A1AA]">
+                          <p className="mt-1.5 text-[12px] text-ink-2">
                             Approximate, in USD. We&apos;ll confirm a quote after
                             reviewing your needs.
                           </p>
                           {errors.estimatedBudget && (
-                            <p className="mt-1.5 text-[13px] text-[#FF8A8A]">
+                            <p className="mt-1.5 text-[13px] text-[#DC2626]">
                               {errors.estimatedBudget.message}
                             </p>
                           )}
@@ -643,9 +643,9 @@ export function Contact({
                         <div>
                           <label
                             htmlFor="expectedTimeline"
-                            className="mb-2 block text-[13px] font-medium text-[#D4D4D8]"
+                            className="mb-2 block text-[13px] font-medium text-ink"
                           >
-                            Expected timeline <span className="text-[#9B82F5]">*</span>
+                            Expected timeline <span className="text-violet">*</span>
                           </label>
                           <Controller
                             name="expectedTimeline"
@@ -663,8 +663,8 @@ export function Contact({
                                   ref={field.ref}
                                   aria-invalid={Boolean(errors.expectedTimeline)}
                                   className={cn(
-                                    'rounded-control border-white/15 bg-white/[0.04]',
-                                    errors.expectedTimeline && 'border-[#FF8A8A]',
+                                    'rounded-control border-line-strong bg-bg',
+                                    errors.expectedTimeline && 'border-[#DC2626]',
                                   )}
                                 >
                                   <SelectValue placeholder="Select timeline" />
@@ -680,7 +680,7 @@ export function Contact({
                             )}
                           />
                           {errors.expectedTimeline && (
-                            <p className="mt-1.5 text-[13px] text-[#FF8A8A]">
+                            <p className="mt-1.5 text-[13px] text-[#DC2626]">
                               {errors.expectedTimeline.message}
                             </p>
                           )}
@@ -696,11 +696,11 @@ export function Contact({
                         <div className="mb-2 flex items-center justify-between">
                           <label
                             htmlFor="projectDescription"
-                            className="text-[13px] font-medium text-[#D4D4D8]"
+                            className="text-[13px] font-medium text-ink"
                           >
-                            Project description <span className="text-[#9B82F5]">*</span>
+                            Project description <span className="text-violet">*</span>
                           </label>
-                          <span className="type-mono text-[#A1A1AA]">
+                          <span className="type-mono text-ink-2">
                             {descriptionValue.trim().length} / 20 min
                           </span>
                         </div>
@@ -715,15 +715,15 @@ export function Contact({
                               : undefined
                           }
                           className={cn(
-                            'min-h-[140px] w-full resize-y rounded-control border border-white/15 bg-white/[0.04] p-4 text-[16px] text-white placeholder:text-[#A1A1AA]/70 focus:border-violet focus:outline-none',
-                            errors.projectDescription && 'border-[#FF8A8A]',
+                            'min-h-[140px] w-full resize-y rounded-control border border-line-strong bg-bg p-4 text-[16px] text-ink placeholder:text-ink-2/70 focus:border-violet focus:outline-none',
+                            errors.projectDescription && 'border-[#DC2626]',
                           )}
                           {...register('projectDescription')}
                         />
                         {errors.projectDescription && (
                           <p
                             id="projectDescription-err"
-                            className="mt-1.5 text-[13px] text-[#FF8A8A]"
+                            className="mt-1.5 text-[13px] text-[#DC2626]"
                           >
                             {errors.projectDescription.message}
                           </p>
@@ -731,13 +731,13 @@ export function Contact({
                       </div>
 
                       {/* Compact review summary */}
-                      <div className="rounded-control border border-white/10 bg-white/[0.02] p-4 text-[13px]">
-                        <p className="type-mono text-[#9B82F5] uppercase">Review</p>
-                        <p className="mt-2 text-white">
+                      <div className="rounded-control border border-line bg-bg p-4 text-[13px]">
+                        <p className="type-mono text-violet uppercase">Review</p>
+                        <p className="mt-2 text-ink">
                           {watchedAll.fullName} ({watchedAll.businessEmail}) ·{' '}
                           {watchedAll.country}
                         </p>
-                        <p className="mt-1 text-[#A1A1AA]">
+                        <p className="mt-1 text-ink-2">
                           Services: {selectedServices.join(', ')} · Budget:{' '}
                           {watchedAll.estimatedBudget} · Timeline:{' '}
                           {watchedAll.expectedTimeline}
@@ -755,8 +755,8 @@ export function Contact({
                     className={cn(
                       'mt-6 flex items-start gap-3 rounded-control border p-4 text-[14px]',
                       submitResult.ok
-                        ? 'border-emerald-500/40 bg-emerald-950/30 text-emerald-200'
-                        : 'border-[#FF8A8A]/40 bg-red-950/30 text-[#FF8A8A]',
+                        ? 'border-emerald-600/30 bg-emerald-50 text-emerald-800'
+                        : 'border-[#DC2626]/40 bg-red-50 text-[#DC2626]',
                     )}
                   >
                     {submitResult.ok ? (
@@ -775,13 +775,13 @@ export function Contact({
                       type="button"
                       onClick={handleBack}
                       disabled={isSubmitting}
-                      className="inline-flex h-12 items-center gap-2 rounded-control border border-white/15 px-5 text-[14px] font-medium text-white hover:border-white/40"
+                      className="inline-flex h-12 items-center gap-2 rounded-control border border-line-strong px-5 text-[14px] font-medium text-ink hover:border-violet/40"
                     >
                       <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                       <span>Back</span>
                     </button>
                   ) : (
-                    <span className="text-[12px] text-[#A1A1AA]">
+                    <span className="text-[12px] text-ink-2">
                       Draft saved locally
                     </span>
                   )}
