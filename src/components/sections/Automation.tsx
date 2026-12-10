@@ -1,19 +1,98 @@
 import { useState } from 'react'
-import { ArrowRight, Bot, Cpu, Mail, Workflow } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import { Reveal } from '../ui/MotionPrimitives'
+import WorkflowBlueprint, {
+  type WorkflowApp,
+  type WorkflowGraph,
+} from '../ui/interactive-workflow-blueprint'
 
 interface WorkflowPreset {
   id: string
   index: string
   title: string
   summary: string
-  trigger: string
-  steps: Array<{
-    label: string
-    detail: string
-  }>
+  graph: WorkflowGraph
 }
+
+const APPS: WorkflowApp[] = [
+  {
+    id: 'n8n',
+    name: 'n8n',
+    logo: 'https://cdn.simpleicons.org/n8n/EA4B71',
+    actions: [
+      {
+        label: 'Transform fields',
+        detail: 'Map incoming fields into a consistent record.',
+        kind: 'integration',
+        tool: 'n8n',
+      },
+      {
+        label: 'Route by condition',
+        detail: 'Branch execution based on service or budget.',
+        kind: 'agent',
+        tool: 'n8n',
+      },
+    ],
+  },
+  {
+    id: 'sheets',
+    name: 'Google Sheets',
+    logo: 'https://cdn.simpleicons.org/googlesheets/34A853',
+    actions: [
+      {
+        label: 'Read spreadsheet',
+        detail: 'Fetch rows needed to prepare a report or lookup.',
+        kind: 'integration',
+        tool: 'Google Sheets',
+      },
+      {
+        label: 'Append row',
+        detail: 'Log approved entries automatically.',
+        kind: 'delivery',
+        tool: 'Google Sheets',
+      },
+    ],
+  },
+  {
+    id: 'supabase',
+    name: 'Supabase',
+    logo: 'https://cdn.simpleicons.org/supabase/3ECF8E',
+    actions: [
+      {
+        label: 'Save record',
+        detail: 'Insert validated data into Postgres.',
+        kind: 'integration',
+        tool: 'Supabase',
+      },
+      {
+        label: 'Query status',
+        detail: 'Check existing client or ticket records.',
+        kind: 'review',
+        tool: 'Supabase',
+      },
+    ],
+  },
+  {
+    id: 'slack',
+    name: 'Slack',
+    logo: 'https://cdn.simpleicons.org/slack/4A154B',
+    actions: [
+      {
+        label: 'Notify team',
+        detail: 'Post a formatted summary to the right channel.',
+        kind: 'delivery',
+        tool: 'Slack',
+      },
+      {
+        label: 'Request approval',
+        detail: 'Ask a team lead to review before sending.',
+        kind: 'review',
+        tool: 'Slack',
+      },
+    ],
+  },
+]
 
 const WORKFLOWS: WorkflowPreset[] = [
   {
@@ -21,52 +100,218 @@ const WORKFLOWS: WorkflowPreset[] = [
     index: '01',
     title: 'Lead Intake & Routing',
     summary: 'Turn website inquiries into structured records and instant team alerts.',
-    trigger: 'Form / Webhook',
-    steps: [
-      { label: 'Validate & Clean', detail: 'Check required fields and filter spam' },
-      { label: 'Update CRM', detail: 'Create or update contact and inquiry stage' },
-      { label: 'Notify Team', detail: 'Send formatted summary to email or chat' },
-    ],
+    graph: {
+      nodes: [
+        {
+          id: 'intake-trigger',
+          type: 'blueprint',
+          position: { x: 20, y: 60 },
+          data: {
+            label: 'Website inquiry',
+            detail: 'Capture validated form fields and selected services.',
+            kind: 'trigger',
+          },
+        },
+        {
+          id: 'intake-db',
+          type: 'blueprint',
+          position: { x: 250, y: 160 },
+          data: {
+            label: 'Store in database',
+            detail: 'Save the inquiry cleanly into Postgres.',
+            kind: 'integration',
+            tool: 'Supabase',
+            logo: 'https://cdn.simpleicons.org/supabase/3ECF8E',
+          },
+        },
+        {
+          id: 'intake-route',
+          type: 'blueprint',
+          position: { x: 480, y: 60 },
+          data: {
+            label: 'Summarize scope',
+            detail: 'Structure goals, timeline and next steps.',
+            kind: 'agent',
+            tool: 'n8n',
+            logo: 'https://cdn.simpleicons.org/n8n/EA4B71',
+          },
+        },
+        {
+          id: 'intake-notify',
+          type: 'blueprint',
+          position: { x: 710, y: 160 },
+          data: {
+            label: 'Notify team',
+            detail: 'Send formatted summary to email or Slack.',
+            kind: 'delivery',
+            tool: 'Slack',
+            logo: 'https://cdn.simpleicons.org/slack/4A154B',
+          },
+        },
+      ],
+      edges: [
+        { id: 'e1', source: 'intake-trigger', target: 'intake-db' },
+        { id: 'e2', source: 'intake-db', target: 'intake-route' },
+        { id: 'e3', source: 'intake-route', target: 'intake-notify' },
+      ],
+    },
   },
   {
     id: 'doc-processing',
     index: '02',
     title: 'Document & AI Processing',
     summary: 'Extract structured data from incoming files without manual re-typing.',
-    trigger: 'Upload / Inbox',
-    steps: [
-      { label: 'Parse Document', detail: 'Read PDFs, invoices or intake forms' },
-      { label: 'Extract Fields', detail: 'Map key values into structured JSON' },
-      { label: 'Sync Records', detail: 'Push verified output to your database' },
-    ],
+    graph: {
+      nodes: [
+        {
+          id: 'doc-trigger',
+          type: 'blueprint',
+          position: { x: 20, y: 60 },
+          data: {
+            label: 'File uploaded',
+            detail: 'Receive incoming PDFs, invoices or intake sheets.',
+            kind: 'trigger',
+          },
+        },
+        {
+          id: 'doc-extract',
+          type: 'blueprint',
+          position: { x: 250, y: 160 },
+          data: {
+            label: 'Extract fields',
+            detail: 'Parse key values into structured JSON.',
+            kind: 'agent',
+            tool: 'n8n',
+            logo: 'https://cdn.simpleicons.org/n8n/EA4B71',
+          },
+        },
+        {
+          id: 'doc-review',
+          type: 'blueprint',
+          position: { x: 480, y: 60 },
+          data: {
+            label: 'Verify schema',
+            detail: 'Validate totals, dates and required fields.',
+            kind: 'review',
+          },
+        },
+        {
+          id: 'doc-save',
+          type: 'blueprint',
+          position: { x: 710, y: 160 },
+          data: {
+            label: 'Sync to sheet',
+            detail: 'Write verified rows into your tracking sheet.',
+            kind: 'delivery',
+            tool: 'Google Sheets',
+            logo: 'https://cdn.simpleicons.org/googlesheets/34A853',
+          },
+        },
+      ],
+      edges: [
+        { id: 'd1', source: 'doc-trigger', target: 'doc-extract' },
+        { id: 'd2', source: 'doc-extract', target: 'doc-review' },
+        { id: 'd3', source: 'doc-review', target: 'doc-save' },
+      ],
+    },
   },
   {
     id: 'client-onboarding',
     index: '03',
     title: 'Client Onboarding Flow',
     summary: 'Kick off new projects consistently from a single approval event.',
-    trigger: 'Approval Event',
-    steps: [
-      { label: 'Create Workspace', detail: 'Provision shared folders and checklists' },
-      { label: 'Send Welcome', detail: 'Deliver onboarding steps and intake links' },
-      { label: 'Schedule Kickoff', detail: 'Sync calendar availability automatically' },
-    ],
+    graph: {
+      nodes: [
+        {
+          id: 'onb-trigger',
+          type: 'blueprint',
+          position: { x: 20, y: 60 },
+          data: {
+            label: 'Proposal approved',
+            detail: 'Triggered when a client signs off on scope.',
+            kind: 'trigger',
+          },
+        },
+        {
+          id: 'onb-db',
+          type: 'blueprint',
+          position: { x: 250, y: 160 },
+          data: {
+            label: 'Create record',
+            detail: 'Initialize project milestones and checklist.',
+            kind: 'integration',
+            tool: 'Supabase',
+            logo: 'https://cdn.simpleicons.org/supabase/3ECF8E',
+          },
+        },
+        {
+          id: 'onb-notify',
+          type: 'blueprint',
+          position: { x: 480, y: 60 },
+          data: {
+            label: 'Send kickoff',
+            detail: 'Share onboarding links and kickoff schedule.',
+            kind: 'delivery',
+            tool: 'Slack',
+            logo: 'https://cdn.simpleicons.org/slack/4A154B',
+          },
+        },
+      ],
+      edges: [
+        { id: 'o1', source: 'onb-trigger', target: 'onb-db' },
+        { id: 'o2', source: 'onb-db', target: 'onb-notify' },
+      ],
+    },
   },
   {
     id: 'reporting-sync',
     index: '04',
     title: 'Scheduled Sync & Digests',
     summary: 'Keep tools aligned and surface key updates on a reliable schedule.',
-    trigger: 'Cron / Schedule',
-    steps: [
-      { label: 'Collect Updates', detail: 'Pull latest records from connected APIs' },
-      { label: 'Check Rules', detail: 'Flag overdue tasks or missing entries' },
-      { label: 'Deliver Digest', detail: 'Send a clear summary to stakeholders' },
-    ],
+    graph: {
+      nodes: [
+        {
+          id: 'rep-trigger',
+          type: 'blueprint',
+          position: { x: 20, y: 60 },
+          data: {
+            label: 'Scheduled run',
+            detail: 'Runs daily or weekly on a fixed cadence.',
+            kind: 'trigger',
+          },
+        },
+        {
+          id: 'rep-pull',
+          type: 'blueprint',
+          position: { x: 250, y: 160 },
+          data: {
+            label: 'Fetch updates',
+            detail: 'Pull latest records from connected spreadsheets.',
+            kind: 'integration',
+            tool: 'Google Sheets',
+            logo: 'https://cdn.simpleicons.org/googlesheets/34A853',
+          },
+        },
+        {
+          id: 'rep-digest',
+          type: 'blueprint',
+          position: { x: 480, y: 60 },
+          data: {
+            label: 'Post summary',
+            detail: 'Deliver concise digest to stakeholders.',
+            kind: 'delivery',
+            tool: 'Slack',
+            logo: 'https://cdn.simpleicons.org/slack/4A154B',
+          },
+        },
+      ],
+      edges: [
+        { id: 'r1', source: 'rep-trigger', target: 'rep-pull' },
+        { id: 'r2', source: 'rep-pull', target: 'rep-digest' },
+      ],
+    },
   },
 ]
-
-const STEP_ICONS = [Workflow, Cpu, Mail]
 
 export function Automation() {
   const [activeId, setActiveId] = useState<string>(WORKFLOWS[0].id)
@@ -76,30 +321,15 @@ export function Automation() {
     <section
       id="automation"
       aria-labelledby="automation-heading"
-      className="relative overflow-hidden bg-bg section-pad"
+      className="relative overflow-hidden border-b border-line bg-bg section-pad"
     >
-      <div className="section-divider absolute top-0 right-0 left-0" aria-hidden="true" />
-
-      {/* Subtle violet atmosphere */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-0 h-[460px] w-[460px] -translate-y-1/2 rounded-full opacity-20 blur-[120px]"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(139, 108, 255, 0.5) 0%, rgba(56, 213, 245, 0.14) 55%, transparent 75%)',
-        }}
-      />
-
       <div className="container-studio relative z-10">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          {/* Left 5 cols: Intro + Interactive workflow list */}
-          <div className="lg:col-span-5">
-            <Reveal>
-              <div className="inline-flex h-8 items-center gap-2 rounded-pill border border-[rgba(139,108,255,0.3)] bg-[rgba(139,108,255,0.12)] px-3.5">
+        <Reveal>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <div className="inline-flex h-8 items-center gap-2 rounded-pill border border-[rgba(104,66,226,0.28)] bg-[rgba(104,66,226,0.1)] px-3.5">
                 <span className="h-2 w-2 rounded-full bg-cyan" aria-hidden="true" />
-                <span className="type-mono text-violet-bright uppercase">
-                  Automation
-                </span>
+                <span className="type-mono text-violet uppercase">Automation</span>
               </div>
 
               <h2
@@ -112,127 +342,63 @@ export function Automation() {
                 </em>
               </h2>
 
-              <p className="mt-4 max-w-[44ch] text-[16px] leading-[1.6] text-ink-2">
+              <p className="mt-3 max-w-[54ch] text-[16px] leading-[1.6] text-ink-2">
                 Connect your forms, spreadsheets, CRM, email and internal tools so
                 repetitive work happens reliably in the background.
               </p>
-            </Reveal>
-
-            <div className="mt-8 space-y-2.5" role="tablist" aria-label="Automation workflows">
-              {WORKFLOWS.map((wf) => {
-                const isSelected = wf.id === active.id
-                return (
-                  <button
-                    key={wf.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveId(wf.id)}
-                    className={cn(
-                      'flex w-full items-start gap-3.5 rounded-control border p-4 text-left transition-colors',
-                      isSelected
-                        ? 'border-violet bg-violet-soft/60 text-ink'
-                        : 'border-line bg-surface/60 text-ink-2 hover:border-line-strong hover:text-ink',
-                    )}
-                  >
-                    <span className="type-mono mt-0.5 text-violet">{wf.index}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[15px] font-semibold text-ink">
-                        {wf.title}
-                      </span>
-                      <span className="mt-1 block text-[13px] text-ink-2">
-                        {wf.summary}
-                      </span>
-                    </span>
-                  </button>
-                )
-              })}
             </div>
 
-            <div className="mt-8">
-              <a href="#contact" className="btn-aurora">
-                <span>Automate a workflow</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
+            <a href="#contact" className="btn-aurora shrink-0">
+              <span>Automate a workflow</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
+        </Reveal>
 
-          {/* Right 7 cols: Live pipeline visualizer */}
-          <div className="lg:col-span-7">
-            <Reveal delay={0.08}>
-              <div className="obsidian-glass obsidian-card p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-                  <div className="flex items-center gap-2.5">
-                    <Bot className="h-4 w-4 text-violet" aria-hidden="true" />
-                    <span className="text-[13px] font-medium text-ink">
-                      {active.title}
-                    </span>
-                  </div>
-                  <span className="text-[12px] font-medium text-ink-2">
-                    Starts on: <span className="text-ink">{active.trigger}</span>
+        {/* Preset selector */}
+        <div
+          className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          role="tablist"
+          aria-label="Automation workflows"
+        >
+          {WORKFLOWS.map((wf) => {
+            const isSelected = wf.id === active.id
+            return (
+              <button
+                key={wf.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveId(wf.id)}
+                className={cn(
+                  'flex items-start gap-3 rounded-control border p-4 text-left transition-colors',
+                  isSelected
+                    ? 'border-violet bg-violet-soft/60 text-ink'
+                    : 'border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink',
+                )}
+              >
+                <span className="type-mono mt-0.5 text-violet">{wf.index}</span>
+                <span className="min-w-0">
+                  <span className="block text-[14px] font-semibold text-ink">
+                    {wf.title}
                   </span>
-                </div>
-
-                <div className="mt-8 space-y-4">
-                  {/* Trigger node */}
-                  <div className="flex items-center justify-between rounded-control border border-line bg-surface-2/80 px-4 py-3.5">
-                    <div className="flex items-center gap-3">
-                      <span className="h-2.5 w-2.5 rounded-full bg-cyan" aria-hidden="true" />
-                      <span className="text-[14px] font-medium text-ink">
-                        Event Triggered
-                      </span>
-                    </div>
-                    <span className="type-mono text-ink-2">{active.trigger}</span>
-                  </div>
-
-                  {/* Animated connector */}
-                  <div className="flex justify-center" aria-hidden="true">
-                    <svg viewBox="0 0 24 32" fill="none" className="h-8 w-6">
-                      <path
-                        d="M 12 0 L 12 32"
-                        stroke="var(--color-violet)"
-                        strokeWidth="1.5"
-                        className="signal-line"
-                      />
-                    </svg>
-                  </div>
-
-                  {/* Pipeline steps */}
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                    {active.steps.map((step, idx) => {
-                      const Icon = STEP_ICONS[idx % STEP_ICONS.length]
-                      return (
-                        <div
-                          key={step.label}
-                          className="rounded-control border border-line bg-surface-2/80 p-4"
-                        >
-                          <div className="flex items-center justify-between">
-                            <Icon className="h-4 w-4 text-violet" aria-hidden="true" />
-                            <span className="type-mono text-ink-2">0{idx + 1}</span>
-                          </div>
-                          <h3 className="mt-3 text-[15px] font-semibold text-ink">
-                            {step.label}
-                          </h3>
-                          <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">
-                            {step.detail}
-                          </p>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-                  <span className="text-[12px] text-ink-2">
-                    Connected via APIs, webhooks &amp; scheduled jobs
+                  <span className="mt-1 block text-[12px] leading-snug text-ink-2">
+                    {wf.summary}
                   </span>
-                  <span className="text-[12px] font-medium text-violet">
-                    Built around your tools
-                  </span>
-                </div>
-              </div>
-            </Reveal>
-          </div>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Interactive Workflow Blueprint Canvas */}
+        <div className="mt-6">
+          <WorkflowBlueprint
+            key={active.id}
+            title={active.title}
+            initialGraph={active.graph}
+            apps={APPS}
+          />
         </div>
       </div>
     </section>
