@@ -1,0 +1,494 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Warm Day Mode */
+:root {
+  color-scheme: light;
+  --color-bg: #F7F6F3;
+  --color-bg-2: #EEEDE8;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F2F0EB;
+  --color-surface-3: #E8E5DE;
+  --color-line: rgba(15, 15, 16, 0.1);
+  --color-line-strong: rgba(15, 15, 16, 0.18);
+  --color-ink: #0F0F10;
+  --color-ink-2: #55555B;
+  --color-ink-3: #71717A;
+  --color-violet: #6842E2;
+  --color-violet-bright: #7957E8;
+  --color-violet-glow: #7957E8;
+  --color-violet-deep: #5B3CC4;
+  --color-violet-soft: rgba(104, 66, 226, 0.12);
+  --color-indigo: #4F6BFF;
+  --color-cyan: #0891B2;
+  --aurora: linear-gradient(135deg, #7957E8 0%, #4F6BFF 55%, #0891B2 100%);
+  --glow-violet: 0 0 0 1px rgba(104, 66, 226, 0.3), 0 12px 32px rgba(104, 66, 226, 0.22);
+}
+
+/* Obsidian Ultraviolet (Night Mode) */
+.dark {
+  color-scheme: dark;
+  --color-bg: #050507;
+  --color-bg-2: #0A0A0F;
+  --color-surface: #0E0E14;
+  --color-surface-2: #14141C;
+  --color-surface-3: #1B1B26;
+  --color-line: rgba(255, 255, 255, 0.07);
+  --color-line-strong: rgba(255, 255, 255, 0.14);
+  --color-ink: #F6F6F9;
+  --color-ink-2: #A9A9B8;
+  --color-ink-3: #6E6E80;
+  --color-violet: #8B6CFF;
+  --color-violet-bright: #A78BFF;
+  --color-violet-glow: #A78BFF;
+  --color-violet-deep: #5B3FD9;
+  --color-violet-soft: rgba(139, 108, 255, 0.12);
+  --color-indigo: #4F6BFF;
+  --color-cyan: #38D5F5;
+  --aurora: linear-gradient(135deg, #8B6CFF 0%, #4F6BFF 55%, #38D5F5 100%);
+  --glow-violet: 0 0 0 1px rgba(139, 108, 255, 0.35), 0 0 32px rgba(139, 108, 255, 0.28), 0 0 96px rgba(139, 108, 255, 0.14);
+}
+
+/* Self-hosted Geist Sans (400 / 500 / 600) */
+@font-face {
+  font-family: 'Geist Sans';
+  src: url('/fonts/Geist-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Sans';
+  src: url('/fonts/Geist-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Sans';
+  src: url('/fonts/Geist-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Sans Fallback';
+  src: local('Arial'), local('Segoe UI');
+  size-adjust: 100%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* Self-hosted Geist Mono (400 / 500 / 600) */
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: 'Geist Sans', 'Geist Sans Fallback', system-ui, sans-serif;
+    scroll-padding-top: 80px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-surface-3) var(--color-bg);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-surface-3);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-violet);
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    overflow-x: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: rgba(139, 108, 255, 0.35);
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet-bright);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* 1440px container, padding 24 / 40 / 72px */
+  .container-studio {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1440px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  @media (min-width: 640px) {
+    .container-studio {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-studio {
+      padding-left: 72px;
+      padding-right: 72px;
+    }
+  }
+
+  .section-pad {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  @media (min-width: 1024px) {
+    .section-pad {
+      padding-top: 120px;
+      padding-bottom: 120px;
+    }
+  }
+
+  /* Control Room Typography Scale */
+  .type-display {
+    font-size: clamp(2.85rem, 1rem + 5.2vw, 6.25rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+
+  .type-h2 {
+    font-size: clamp(2.5rem, 1.2rem + 5vw, 6rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  .type-h3 {
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .type-lead {
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .type-body {
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  .type-small {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  .type-mono {
+    font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+  }
+
+  /* Fading 64px hairline grid */
+  .bg-fading-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, black 25%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, black 25%, transparent 100%);
+  }
+
+  /* Global 4% film grain overlay */
+  .obsidian-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* Obsidian glass surface (nav, floating tooltips, command palette, scope brief) */
+  .obsidian-glass {
+    background-color: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid var(--color-line-strong);
+  }
+
+  .dark .obsidian-glass {
+    background-color: rgba(14, 14, 20, 0.65);
+  }
+
+  /* Obsidian card with 1px gradient border + top inner highlight + cursor spotlight */
+  .obsidian-card {
+    position: relative;
+    background-color: var(--color-surface);
+    border-radius: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+    transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .obsidian-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: background 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .obsidian-card:hover {
+    background-color: var(--color-surface-2);
+  }
+
+  .obsidian-card:hover::before {
+    background: linear-gradient(135deg, rgba(139, 108, 255, 0.55), rgba(79, 107, 255, 0.25), rgba(255, 255, 255, 0.06));
+  }
+
+  /* Aurora primary button + shine sweep */
+  .btn-aurora {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 12px;
+    background: var(--aurora);
+    color: #0A0A0F;
+    font-size: 15px;
+    font-weight: 600;
+    transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-aurora::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  .btn-aurora:hover {
+    box-shadow: var(--glow-violet);
+  }
+
+  .btn-aurora:hover::after {
+    transform: translateX(120%);
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-aurora:active {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 12px;
+    background-color: var(--color-surface-3);
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 500;
+    transition: border-color 200ms ease, background-color 200ms ease, transform 150ms ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-violet);
+  }
+
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  /* Aurora gradient text */
+  .text-aurora {
+    background: var(--aurora);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* 1px violet gradient section hairline */
+  .section-divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(139, 108, 255, 0.4) 50%, transparent 100%);
+  }
+
+  /* Outlined numeral */
+  .numeral-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+  }
+}
+
+/* Soft volumetric violet glow */
+.volumetric-glow {
+  background: radial-gradient(
+    circle at 65% 40%,
+    rgba(139, 108, 246, 0.16),
+    rgba(99, 102, 241, 0.06) 45%,
+    transparent 70%
+  );
+  filter: blur(56px);
+}
+
+/* Signal pulse animation */
+@keyframes pulse-travel {
+  0% {
+    stroke-dashoffset: 300;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.signal-line {
+  stroke-dasharray: 28 272;
+  animation: pulse-travel 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-line {
+    animation: none;
+  }
+}
+
+/* Service Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 45s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Aurora drift & glow breathe */
+@keyframes aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 18px, 0) scale(1.04);
+  }
+}
+
+@keyframes glow-breathe {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-aurora-drift {
+  animation: aurora-drift 40s ease-in-out infinite;
+}
+
+.animate-glow-breathe {
+  animation: glow-breathe 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-drift,
+  .animate-glow-breathe {
+    animation: none;
+  }
+}

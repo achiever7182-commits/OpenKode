@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO(founder): Add Sitemap URL once production domain is live:
+# Sitemap: https://your-domain.example/sitemap.xml

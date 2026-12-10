@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050507" />
+    <title>OpenKodex | Technology and Digital Solutions</title>
+    <meta
+      name="description"
+      content="OpenKodex is a technology and digital solutions company delivering web, mobile apps, AI, cloud, digital marketing, creative and business transformation."
+    />
+
+    <!-- Dark-first with Day Mode persistence -->
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('openkode-theme')
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark')
+            document.documentElement.style.colorScheme = 'light'
+          } else {
+            document.documentElement.classList.add('dark')
+            document.documentElement.style.colorScheme = 'dark'
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark')
+          document.documentElement.style.colorScheme = 'dark'
+        }
+      })()
+    </script>
+
+    <!-- Preload self-hosted Geist Sans & Mono (400 / 500 / 600) -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/Geist-Regular.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/Geist-Medium.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/Geist-SemiBold.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/GeistMono-Regular.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/GeistMono-Medium.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/GeistMono-SemiBold.woff2" crossorigin />
+
+    <!-- Instrument Serif Italic (non-render-blocking) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenKodex" />
+    <meta property="og:title" content="OpenKodex | Technology and Digital Solutions" />
+    <meta
+      property="og:description"
+      content="OpenKodex is a technology and digital solutions company delivering web, mobile apps, AI, cloud, digital marketing, creative and business transformation."
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OpenKodex | Technology and Digital Solutions" />
+    <meta
+      name="twitter:description"
+      content="OpenKodex is a technology and digital solutions company delivering web, mobile apps, AI, cloud, digital marketing, creative and business transformation."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- JSON-LD Organization & 9 Services (names only) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "name": "OpenKodex" },
+          {
+            "@type": "ItemList",
+            "name": "OpenKodex Services",
+            "itemListElement": [
+              { "@type": "Service", "name": "Web Development" },
+              { "@type": "Service", "name": "App Development" },
+              { "@type": "Service", "name": "Cloud Services" },
+              { "@type": "Service", "name": "Artificial Intelligence" },
+              { "@type": "Service", "name": "Digital Marketing" },
+              { "@type": "Service", "name": "Graphic Designing" },
+              { "@type": "Service", "name": "Video Production" },
+              { "@type": "Service", "name": "Business Transformation" },
+              { "@type": "Service", "name": "Hardware Networking" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
