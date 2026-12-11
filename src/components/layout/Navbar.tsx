@@ -15,13 +15,12 @@ import {
   SheetTrigger,
 } from '../ui/Sheet'
 
-const OBSERVED_SECTIONS = ['hero', 'services', 'work', 'process', 'about', 'faq', 'contact']
+const OBSERVED_SECTIONS = ['hero', 'services', 'work', 'about', 'faq', 'contact']
 
 const SECTION_TITLES: Record<string, string> = {
   hero: 'OpenKodex | Technology and Digital Solutions',
   services: 'OpenKodex | Services',
   work: 'OpenKodex | Selected Work',
-  process: 'OpenKodex | Process',
   about: 'OpenKodex | About',
   faq: 'OpenKodex | FAQ',
   contact: 'OpenKodex | Start a Project',

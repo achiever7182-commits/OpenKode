@@ -5,11 +5,8 @@ import { Automation } from '../components/sections/Automation'
 import { FAQ } from '../components/sections/FAQ'
 import { KineticStatement } from '../components/sections/KineticStatement'
 import { Portfolio } from '../components/sections/Portfolio'
-import { Process } from '../components/sections/Process'
 import { ScopeBuilder } from '../components/sections/ScopeBuilder'
 import { Services } from '../components/sections/Services'
-import { TechStack } from '../components/sections/TechStack'
-import { WhyOpenKodex } from '../components/sections/WhyOpenKode'
 import { InkwellScrollComic } from '../components/ui/inkwell-scroll-comic'
 import { KodexHero } from '../components/ui/prisma-hero'
 import { XRayLensHero } from '../components/ui/xraylenshero'
@@ -58,9 +55,6 @@ export function Home() {
       <Automation />
       <ScopeBuilder onSendBrief={(brief) => setPrefillBrief(brief)} />
       <Portfolio />
-      <Process />
-      <WhyOpenKodex />
-      <TechStack />
       <About />
       <FAQ />
       <div className="bg-bg-2 pt-8">
