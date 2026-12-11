@@ -43,74 +43,139 @@ export async function submitContactInquiry(
 
   const run = async (): Promise<ContactSubmitResult> => {
     try {
-      const response = !useSupabaseRest
-        ? await fetch(endpoint, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              fullName: data.fullName,
-              businessEmail: data.businessEmail,
-              company: data.company || null,
-              country: data.country,
-              services: data.services,
-              siteLocation: data.siteLocation || null,
-              referenceLinks: data.referenceLinks || null,
-              estimatedBudget: data.estimatedBudget,
-              expectedTimeline: data.expectedTimeline,
-              projectDescription: data.projectDescription,
-              brief: brief ?? null,
-              website: data.website ?? '',
-              submittedAt: new Date().toISOString(),
-            }),
-          })
-        : await fetch(`${supabaseUrl}/rest/v1/project_inquiries`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              apikey: supabaseKey!,
-              Authorization: `Bearer ${supabaseKey!}`,
-              Prefer: 'return=minimal',
-            },
-            body: JSON.stringify({
-              full_name: data.fullName.trim(),
-              business_email: data.businessEmail.trim(),
-              company: data.company?.trim() || null,
-              country: data.country.trim(),
-              services: data.services,
-              site_location: data.siteLocation?.trim() || null,
-              reference_links: data.referenceLinks?.trim() || null,
-              estimated_budget: data.estimatedBudget.trim(),
-              expected_timeline: data.expectedTimeline.trim(),
-              project_description: data.projectDescription.trim(),
-              brief: brief ?? null,
-            }),
-          })
+      const apiPayload = JSON.stringify({
+        fullName: data.fullName,
+        businessEmail: data.businessEmail,
+        company: data.company || null,
+        country: data.country,
+        services: data.services,
+        siteLocation: data.siteLocation || null,
+        referenceLinks: data.referenceLinks || null,
+        estimatedBudget: data.estimatedBudget,
+        expectedTimeline: data.expectedTimeline,
+        projectDescription: data.projectDescription,
+        brief: brief ?? null,
+        website: data.website ?? '',
+        submittedAt: new Date().toISOString(),
+      })
 
-      if (!response.ok) {
-        let errorDetail = `HTTP ${response.status}`
-        try {
-          const body = (await response.json()) as { error?: string; message?: string }
-          if (body.error || body.message) {
-            errorDetail = body.error ?? body.message ?? errorDetail
+      if (!useSupabaseRest) {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: apiPayload,
+        })
+
+        if (!response.ok) {
+          let errorDetail = `HTTP ${response.status}`
+          try {
+            const body = (await response.json()) as { error?: string; message?: string }
+            if (body.error || body.message) {
+              errorDetail = body.error ?? body.message ?? errorDetail
+            }
+          } catch {
+            // Ignore parse failure
           }
+
+          return {
+            ok: false,
+            status: response.status === 503 ? 'not_configured' : 'error',
+            message: `Unable to send your inquiry (${errorDetail}). Please try again.`,
+          }
+        }
+
+        let payload: { id?: string; message?: string } = {}
+        try {
+          payload = (await response.json()) as { id?: string; message?: string }
         } catch {
-          // Ignore parse failure
+          // Empty 2xx body is acceptable
+        }
+
+        return {
+          ok: true,
+          id: payload.id,
+          message:
+            payload.message ??
+            'Your inquiry has been delivered. Kaif or Saniya will review it and reply shortly.',
+        }
+      }
+
+      // Send to both Supabase (persistence) and /api/contact (Zapier Gmail automation).
+      const [supabaseResult, apiResult] = await Promise.allSettled([
+        fetch(`${supabaseUrl}/rest/v1/project_inquiries`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: supabaseKey!,
+            Authorization: `Bearer ${supabaseKey!}`,
+            Prefer: 'return=minimal',
+          },
+          body: JSON.stringify({
+            full_name: data.fullName.trim(),
+            business_email: data.businessEmail.trim(),
+            company: data.company?.trim() || null,
+            country: data.country.trim(),
+            services: data.services,
+            site_location: data.siteLocation?.trim() || null,
+            reference_links: data.referenceLinks?.trim() || null,
+            estimated_budget: data.estimatedBudget.trim(),
+            expected_timeline: data.expectedTimeline.trim(),
+            project_description: data.projectDescription.trim(),
+            brief: brief ?? null,
+          }),
+        }),
+        fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: apiPayload,
+        }),
+      ])
+
+      const supabaseOk =
+        supabaseResult.status === 'fulfilled' && supabaseResult.value.ok
+      const apiOk =
+        apiResult.status === 'fulfilled' && apiResult.value.ok
+
+      if (!supabaseOk && !apiOk) {
+        let errorDetail = 'Server error'
+        const failedRes =
+          apiResult.status === 'fulfilled'
+            ? apiResult.value
+            : supabaseResult.status === 'fulfilled'
+              ? supabaseResult.value
+              : null
+
+        if (failedRes) {
+          errorDetail = `HTTP ${failedRes.status}`
+          try {
+            const body = (await failedRes.json()) as { error?: string; message?: string }
+            if (body.error || body.message) {
+              errorDetail = body.error ?? body.message ?? errorDetail
+            }
+          } catch {
+            // Ignore parse failure
+          }
         }
 
         return {
           ok: false,
-          status: response.status === 503 ? 'not_configured' : 'error',
+          status:
+            failedRes?.status === 503 ? 'not_configured' : 'error',
           message: `Unable to send your inquiry (${errorDetail}). Please try again.`,
         }
       }
 
       let payload: { id?: string; message?: string } = {}
-      try {
-        payload = (await response.json()) as { id?: string; message?: string }
-      } catch {
-        // Empty 2xx body is acceptable
+      if (apiOk && apiResult.status === 'fulfilled') {
+        try {
+          payload = (await apiResult.value.json()) as { id?: string; message?: string }
+        } catch {
+          // Empty 2xx body is acceptable
+        }
       }
 
       return {
