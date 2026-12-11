@@ -11,6 +11,7 @@ import { Footer } from '../components/layout/Footer'
 import { IntroLoader } from '../components/layout/IntroLoader'
 import { MobileStickyCta } from '../components/layout/MobileStickyCta'
 import { Navbar } from '../components/layout/Navbar'
+import { ElevenLabsWidget } from '../components/ui/ElevenLabsWidget'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -80,6 +81,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <CookieNotice />
       <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
       <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
+      <ElevenLabsWidget />
     </div>
   )
 }
