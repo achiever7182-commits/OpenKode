@@ -46,7 +46,12 @@ export const PROJECTS: Project[] = [
     media: {
       image: '/images/work-bridals.png',
       video: null,
-      gallery: ['/images/work-bridals.png'],
+      gallery: [
+        '/images/work-bridals.png',
+        '/images/work-bridals-2.jpg',
+        '/images/work-bridals-3.jpg',
+        '/images/work-bridals-4.jpg',
+      ],
     },
     screenshotPlaceholder: 'Production capture of TA Bridals Studio Workspace.',
     links: {

@@ -103,15 +103,13 @@ export default function ProjectPage() {
                   {project.media.gallery.map((src, index) => (
                     <div
                       key={src}
-                      className="overflow-hidden rounded-card border border-line bg-surface shadow-sm"
+                      className="flex items-center justify-center overflow-hidden rounded-card border border-line bg-surface-2 p-2 shadow-sm"
                     >
                       <img
                         src={src}
                         alt={`${project.title} screen ${index + 1}`}
                         loading="lazy"
-                        width={1440}
-                        height={810}
-                        className="aspect-[16/9] w-full object-cover"
+                        className="max-h-[460px] w-full rounded-control object-contain"
                       />
                     </div>
                   ))}
