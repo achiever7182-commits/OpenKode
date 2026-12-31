@@ -22,7 +22,7 @@ export const FOUNDERS: Founder[] = [
     id: 'kaif',
     index: '01',
     name: 'Kaif',
-    role: null,
+    role: 'Co-Founder',
     photo: null,
     bio: null,
     socials: {
@@ -35,7 +35,7 @@ export const FOUNDERS: Founder[] = [
     id: 'saniya',
     index: '02',
     name: 'Saniya',
-    role: null,
+    role: 'Founder',
     photo: null,
     bio: null,
     socials: {
