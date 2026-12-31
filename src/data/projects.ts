@@ -63,19 +63,24 @@ export const PROJECTS: Project[] = [
     type: 'real',
     chip: 'BUSINESS WEBSITE',
     isConcept: false,
-    serviceTags: ['web-development'],
+    serviceTags: ['web-development', 'artificial-intelligence'],
     description:
-      'An interactive web experience and guided reflection journey built around serene typography and scroll-driven verse reveals.',
+      'A multilingual Islamic knowledge and research platform for exploring Quran, Hadith, Tafseer, and source-grounded AI research.',
     role: 'Design & Engineering',
     stack: 'React · TypeScript · Tailwind CSS',
     status: 'Live client project',
     overview:
-      'Designed and engineered for Behth with a calm, dark-emerald visual atmosphere, subtle geometric pattern work, and a guided scroll-to-reveal intro experience.',
+      'Designed and engineered for Behth—a calm, structured research platform featuring a guided reflection intro, Quran & Hadith explorers, Tafseer library, AI research assistant, and personal study library.',
     techStackPlaceholder: ['React', 'TypeScript', 'Tailwind CSS'],
     media: {
-      image: '/images/work-behth.png',
+      image: '/images/work-behth-2.png',
       video: null,
-      gallery: ['/images/work-behth.png'],
+      gallery: [
+        '/images/work-behth-2.png',
+        '/images/work-behth-3.png',
+        '/images/work-behth-4.png',
+        '/images/work-behth.png',
+      ],
     },
     screenshotPlaceholder: 'Production capture of Behth.',
     links: {

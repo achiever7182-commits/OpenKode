@@ -96,6 +96,29 @@ export default function ProjectPage() {
               </div>
             )}
 
+            {project.media.gallery.length > 1 && (
+              <div className="mt-8">
+                <p className="type-mono mb-4 text-ink-2 uppercase">Screenshots</p>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {project.media.gallery.map((src, index) => (
+                    <div
+                      key={src}
+                      className="overflow-hidden rounded-card border border-line bg-surface shadow-sm"
+                    >
+                      <img
+                        src={src}
+                        alt={`${project.title} screen ${index + 1}`}
+                        loading="lazy"
+                        width={1440}
+                        height={810}
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="mt-8 rounded-card border border-line bg-surface p-8 shadow-sm">
               <dl className="grid grid-cols-1 gap-6 sm:grid-cols-3">
                 <div>
