@@ -23,7 +23,7 @@ export interface Project {
   }
   liveUrl: string | null
   liveLinkPlaceholder: string
-  mockupType: 'bridal' | 'clinic' | 'realestate'
+  mockupType: 'bridal' | 'behth' | 'clinic' | 'realestate'
 }
 
 export const PROJECTS: Project[] = [
@@ -57,8 +57,37 @@ export const PROJECTS: Project[] = [
     mockupType: 'bridal',
   },
   {
-    id: 'clinic-management-platform',
+    id: 'behth',
     index: '02',
+    title: 'Behth',
+    type: 'real',
+    chip: 'BUSINESS WEBSITE',
+    isConcept: false,
+    serviceTags: ['web-development'],
+    description:
+      'An interactive web experience and guided reflection journey built around serene typography and scroll-driven verse reveals.',
+    role: 'Design & Engineering',
+    stack: 'React · TypeScript · Tailwind CSS',
+    status: 'Live client project',
+    overview:
+      'Designed and engineered for Behth with a calm, dark-emerald visual atmosphere, subtle geometric pattern work, and a guided scroll-to-reveal intro experience.',
+    techStackPlaceholder: ['React', 'TypeScript', 'Tailwind CSS'],
+    media: {
+      image: '/images/work-behth.png',
+      video: null,
+      gallery: ['/images/work-behth.png'],
+    },
+    screenshotPlaceholder: 'Production capture of Behth.',
+    links: {
+      live: 'https://behth.vercel.app/',
+    },
+    liveUrl: 'https://behth.vercel.app/',
+    liveLinkPlaceholder: 'https://behth.vercel.app/',
+    mockupType: 'behth',
+  },
+  {
+    id: 'clinic-management-platform',
+    index: '03',
     title: 'Clinic Management Platform',
     type: 'concept',
     chip: 'CONCEPT',
@@ -87,7 +116,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'real-estate-management-dashboard',
-    index: '03',
+    index: '04',
     title: 'Real Estate Management Dashboard',
     type: 'concept',
     chip: 'CONCEPT',
