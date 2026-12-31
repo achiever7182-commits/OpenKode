@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react'
 import { PROJECTS, type Project } from '../../data/projects'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { cn } from '../../lib/utils'
@@ -155,7 +155,7 @@ export function Portfolio() {
                     ))}
                   </div>
 
-                  <div className="mt-8">
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
                     <Link
                       to={`/work/${project.id}`}
                       className="inline-flex h-11 items-center gap-2 rounded-control border border-line bg-surface-2 px-5 text-[14px] font-medium text-ink transition-colors hover:border-violet hover:text-violet"
@@ -163,6 +163,17 @@ export function Portfolio() {
                       <span>View project</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-11 items-center gap-2 rounded-control bg-[#6842E2] px-5 text-[14px] font-medium text-white transition-colors hover:bg-violet-deep"
+                      >
+                        <span>Visit live site</span>
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
